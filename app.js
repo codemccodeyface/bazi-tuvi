@@ -314,12 +314,18 @@
     return out.map(function (x) { return '<p>' + x + '</p>'; }).join('');
   }
 
+  function yChinh(s) {
+    if (!s.yChinh) return '';
+    return '<div class="y-chinh"><div class="y-chinh-t">Ý chính</div><p>' + s.yChinh + '</p></div>' + (s.yChinh ? '<div class="y-chinh-sep">Chi tiết</div>' : '');
+  }
+
   function renderLuan(L) {
     var h = '<div class="card luan"><h2>Luận giải lá số</h2>';
     h += '<p class="muted sm">Luận giải tự động theo nguyên lý Tử Bình (cách cục, vượng suy, điều hậu, thập thần). Chỉ mang tính tham khảo, không thay thế tư vấn chuyên môn. Từ có gạch chân chấm: rê chuột hoặc chạm để xem giải thích.</p>';
     h += '<nav class="toc">' + L.sections.map(function (s) { return '<a href="#luan-' + s.id + '">' + esc(s.title) + '</a>'; }).join('') + '</nav>';
     L.sections.forEach(function (s, i) {
       h += '<details class="luan-sec" id="luan-' + s.id + '"' + (i < 3 || /^nam/.test(s.id) ? ' open' : '') + '><summary>' + esc(s.title) + '</summary><div class="luan-body">';
+      h += yChinh(s);
       (s.paras || []).forEach(function (p) { h += doan(p); });
       if (s.bullets) h += '<ul class="bullets">' + s.bullets.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
       if (s.cards) h += '<div class="van-cards">' + s.cards.map(function (c) {
@@ -472,6 +478,7 @@
     h += '<nav class="toc">' + L.sections.map(function (s) { return '<a href="#' + s.id + '">' + esc(s.title) + '</a>'; }).join('') + '</nav>';
     L.sections.forEach(function (s, i) {
       h += '<details class="luan-sec" id="' + s.id + '"' + (i < 3 || s.id === 'tv-tonghop' ? ' open' : '') + '><summary>' + esc(s.title) + '</summary><div class="luan-body">';
+      h += yChinh(s);
       s.paras.forEach(function (p) { if (p) h += doan(p); });
       if (s.vanList) h += '<ul class="van-list">' + s.vanList.map(function (v) { return '<li' + (v.current ? ' class="cur"' : '') + '>' + v.html + '</li>'; }).join('') + '</ul>';
       h += '</div></details>';
