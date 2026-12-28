@@ -491,6 +491,8 @@
       h += '<details class="luan-sec" id="' + s.id + '"' + (i < 3 || s.id === 'tv-tonghop' ? ' open' : '') + '><summary>' + esc(s.title) + '</summary><div class="luan-body">';
       h += yChinh(s);
       s.paras.forEach(function (p) { if (p) h += doan(p); });
+      if (s.bang) h += '<div class="table-wrap"><table class="bang"><thead><tr>' + s.bang.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        s.bang.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       if (s.vanList) h += '<ul class="van-list">' + s.vanList.map(function (v) { return '<li' + (v.current ? ' class="cur"' : '') + '>' + v.html + '</li>'; }).join('') + '</ul>';
       h += '</div></details>';
     });

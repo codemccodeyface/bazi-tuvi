@@ -254,6 +254,14 @@
       return 'Đại hạn là các giai đoạn 10 năm, mỗi giai đoạn "đi qua" một cung và mang chủ đề của cung đó. ' + (cur ? 'Hiện tại (' + age + ' tuổi) bạn đang ở đại hạn cung ' + cur.ten + ' – chủ đề ' + CUNG_Y[cur.ten] + ', cấu trúc ' + cham[cur.zhi].label.toLowerCase().replace('cấu trúc ', '') + '. ' : '') +
         'Các giai đoạn sắp tới thuận: ' + (list(tot, 3) || 'không có') + '; khó: ' + (list(xau, 3) || 'không có') + '. Trong mỗi đại hạn cần xem thêm Tứ Hóa đại hạn: Hóa Kỵ rơi vào đâu thì lĩnh vực đó vướng suốt 10 năm.';
     };
+    gen['tv-han'] = function () {
+      if (!global.HanDanGian) return '';
+      var ys = [], nang = [], tt = null, tue = [];
+      for (var y = nowYY; y < nowYY + 10; y++) { var h = global.HanDanGian.tinh(ls.input.lunarYear, ls.yz, y, ls.male); ys.push(h); if (h.muc === 'xau') nang.push(y); if (h.tamTai) tt = h.tamTaiNam; if (h.thaiTue.some(function (x) { return x.nang >= 2; })) tue.push(y); }
+      var h0 = ys[0], nhe = ys.filter(function (h) { return h.muc === 'tot'; }).map(function (h) { return h.nam; });
+      return 'Đây là các loại hạn năm theo tục lệ dân gian (không thuộc Tử Vi chính thống) mà nhiều người vẫn xem khi chọn năm làm việc lớn. Năm ' + nowYY + ' (' + h0.tuoi + ' tuổi mụ): sao ' + h0.sao + ', ' + (h0.vanHan ? 'hạn ' + h0.vanHan + ', ' : '') + (h0.tamTai ? 'Tam Tai năm thứ ' + h0.tamTai + ', ' : 'không Tam Tai, ') + (h0.thaiTue.length ? h0.thaiTue.map(function (x) { return x.ten; }).join(', ') : 'không phạm Thái Tuế') + '. ' +
+        'Tuổi này gặp Tam Tai vào các năm ' + h0.tamTaiNam.join(', ') + '. Trong 10 năm tới, năm hạn nặng: ' + (nang.join(', ') || 'không có') + '; năm trực/xung Thái Tuế: ' + (tue.join(', ') || 'không có') + '; năm hạn nhẹ, thuận để làm việc lớn: ' + (nhe.join(', ') || 'không có') + '. Nên đối chiếu với phần Tử Vi lưu niên và Bát Tự trước khi quyết định.';
+    };
     gen['tv-tonghop'] = function () {
       if (!bazi) return '';
       var nh = bazi.nguHanh, ql = cham[byTen['Quan Lộc'].zhi], tb = cham[byTen['Tài Bạch'].zhi], pt = cham[byTen['Phu Thê'].zhi], ta = cham[byTen['Tật Ách'].zhi];
@@ -269,7 +277,9 @@
           var f = boldFlags(s, 4).filter(function (x) { return /Kỵ|Lộc|Song|trùng/.test(x); });
           s.yChinh = 'Năm ' + ny[1] + ' (' + ln.can + ' ' + ln.chi + '), ' + ln.age + ' tuổi. Vận riêng của năm (tiểu hạn) rơi vào cung ' + th.ten + ' – chủ đề ' + CUNG_Y[th.ten] + ', ' + cham[th.zhi].label.toLowerCase() + '. ' +
             (loc.zhi != null ? 'Lộc của năm vào cung ' + ls.cungs[loc.zhi].ten + ' – cơ hội nằm ở ' + CUNG_Y[ls.cungs[loc.zhi].ten] + '. ' : '') + (ky.zhi != null ? 'Kỵ của năm vào cung ' + ls.cungs[ky.zhi].ten + ' – trở ngại nằm ở ' + CUNG_Y[ls.cungs[ky.zhi].ten] + '. ' : '') +
-            (f.length ? 'Tín hiệu đặc biệt: ' + list(f) + '. ' : '') + (mod(ln.thaiTueZhi - ls.yz, 12) === 6 ? 'Năm xung tuổi – nhiều biến động. ' : ln.thaiTueZhi === ls.yz ? 'Năm tuổi – nên giữ gìn. ' : '') + 'Hãy dồn sức vào lĩnh vực có Lộc và phòng thủ ở lĩnh vực có Kỵ.';
+            (f.length ? 'Tín hiệu đặc biệt: ' + list(f) + '. ' : '') + (mod(ln.thaiTueZhi - ls.yz, 12) === 6 ? 'Năm xung tuổi – nhiều biến động. ' : ln.thaiTueZhi === ls.yz ? 'Năm tuổi – nên giữ gìn. ' : '') +
+            (s.han ? 'Theo hạn dân gian: sao ' + s.han.sao + ' (' + { tot: 'tốt', binh: 'trung bình', xau: 'xấu' }[s.han.saoLoai] + ')' + (s.han.vanHan ? ', hạn ' + s.han.vanHan : '') + (s.han.tamTai ? ', Tam Tai năm ' + s.han.tamTai : '') + (s.han.thaiTue.length ? ', ' + s.han.thaiTue.map(function (x) { return x.ten; }).join(', ') : '') + ' – mức hạn ' + { tot: 'nhẹ', binh: 'vừa', xau: 'nặng' }[s.han.muc] + '. ' : '') +
+            'Hãy dồn sức vào lĩnh vực có Lộc và phòng thủ ở lĩnh vực có Kỵ.';
         } else if (gen[s.id]) s.yChinh = gen[s.id]();
       } catch (e) { if (global.console) console.error('yChinh', s.id, e); }
     });
