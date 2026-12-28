@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lá Số Bát Tự &amp; Tử Vi — bản chạy cục bộ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>☯ Lá Số Bát Tự &amp; Tử Vi</h1>
+    <p class="sub">Tứ Trụ · Thập Thần · Đại Vận · Tử Vi Đẩu Số · Luận giải — chạy hoàn toàn trên máy của bạn, không cần tài khoản.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card form-card">
+      <h2>Thông tin sinh</h2>
+      <form id="birthForm" autocomplete="off">
+        <label>Họ tên <input name="name" placeholder="Không bắt buộc"></label>
+        <div class="row">
+          <label>Giới tính
+            <select name="gender"><option value="nam">Nam (Càn tạo)</option><option value="nu">Nữ (Khôn tạo)</option></select>
+          </label>
+          <label>Loại lịch
+            <select name="calendar"><option value="duong">Dương lịch</option><option value="am">Âm lịch</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Ngày <input name="d" type="number" min="1" max="31" required value="1"></label>
+          <label>Tháng <input name="m" type="number" min="1" max="12" required value="1"></label>
+          <label>Năm <input name="y" type="number" min="1900" max="2100" required value="1990"></label>
+        </div>
+        <label class="check lunar-only"><input type="checkbox" name="leap"> Tháng nhuận</label>
+        <div class="row">
+          <label>Giờ <input name="h" type="number" min="0" max="23" value="12"></label>
+          <label>Phút <input name="mi" type="number" min="0" max="59" value="0"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="unknownHour"> Không rõ giờ sinh (chỉ lập 3 trụ)</label>
+        <label>Nơi sinh <select name="place" id="placeSelect"></select></label>
+        <label class="custom-lon">Kinh độ (°Đ) <input name="lon" type="number" step="0.01" value="105.85"></label>
+        <details class="adv">
+          <summary>Tùy chọn nâng cao</summary>
+          <label>Múi giờ khi sinh
+            <select name="tz">
+              <option value="auto" selected>Tự động theo nơi &amp; thời điểm sinh</option>
+              <option value="7">UTC+7 (giờ Việt Nam hiện hành)</option>
+              <option value="8">UTC+8 (miền Nam 1960 – 6/1975)</option>
+              <option value="9">UTC+9 (thời Nhật chiếm đóng 1942–1945)</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" name="trueSolar" checked> Dùng giờ Mặt Trời thực (hiệu chỉnh kinh độ + phương trình thời gian)</label>
+          <label class="check"><input type="checkbox" name="ziSwitch23" checked> Đổi ngày lúc 23:00 (giờ Tý sớm tính sang ngày mới)</label>
+        </details>
+        <div class="actions">
+          <button type="submit" class="primary">Lập lá số</button>
+          <button type="button" id="btnNow">Giờ hiện tại</button>
+        </div>
+        <p id="formError" class="error" hidden></p>
+      </form>
+    </section>
+
+    <section class="card library-card">
+      <h2>Lá số đã lưu <span id="libCount" class="badge">0</span></h2>
+      <ul id="libList" class="lib-list"></ul>
+      <div class="actions small">
+        <button type="button" id="btnExport">Xuất JSON</button>
+        <label class="btn-like">Nhập JSON<input type="file" id="fileImport" accept="application/json" hidden></label>
+      </div>
+    </section>
+
+    <section id="result" class="result" hidden></section>
+  </main>
+
+  <footer class="foot">
+    Tính toán tiết khí dựa trên thư viện mã nguồn mở <a href="https://github.com/6tail/lunar-javascript" target="_blank" rel="noopener">lunar-javascript</a> (MIT);
+    quy tắc an sao Tử Vi đối chiếu với <a href="https://github.com/doanguyen/lasotuvi" target="_blank" rel="noopener">lasotuvi</a> (MIT).
+    Diễn giải chỉ mang tính tham khảo.
+  </footer>
+
+  <script src="vendor/lunar.js"></script>
+  <script src="amlich.js"></script>
+  <script src="engine.js"></script>
+  <script src="dieuhau.js"></script>
+  <script src="bazi-rules.js"></script>
+  <script src="luan.js"></script>
+  <script src="hophon.js"></script>
+  <script src="tuvi.js"></script>
+  <script src="tuvi-text.js"></script>
+  <script src="tuvi-rules-a.js"></script>
+  <script src="tuvi-rules-b.js"></script>
+  <script src="tuvi-rules-c.js"></script>
+  <script src="tuvi-vn-merge.js"></script>
+  <script src="tuvi-vn-1.js"></script><script>TuViTextPlusGop();</script>
+  <script src="tuvi-vn-2.js"></script><script>TuViTextPlusGop();</script>
+  <script src="tuvi-vn-3.js"></script><script>TuViTextPlusGop();</script>
+  <script src="tuvi-vn-4.js"></script><script>TuViTextPlusGop(true);</script>
+  <script src="tuvi-rules-hopnhat.js"></script>
+  <script src="tuvi-rules-strict.js"></script>
+  <script src="tuvi-luan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
