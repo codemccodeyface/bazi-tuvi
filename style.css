@@ -152,3 +152,63 @@ a.src { font-size: 11px; color: var(--muted); }
   .card { break-inside: avoid; box-shadow: none; margin-bottom: 10px; }
   body { background: #fff; }
 }
+
+/* ===== Dễ đọc: khoảng cách, chữ, phân mục ===== */
+body { font-size: 15.5px; line-height: 1.65; }
+.layout { gap: 20px; margin: 24px auto; }
+.result, .tabpane { gap: 20px; }
+.card { padding: 20px 24px; border-radius: 16px; }
+h2 { font-size: 20px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid #f1e4cc; }
+h3 { font-size: 17px; margin: 22px 0 10px; }
+h4 { font-size: 15px; margin: 16px 0 8px; color: #5a3a12; }
+p { margin: 0 0 12px; }
+.meta li { margin: 5px 0; }
+.luan > p.muted { margin-bottom: 14px; }
+.toc { gap: 8px; margin: 4px 0 18px; }
+.toc a { font-size: 13.5px; padding: 5px 12px; }
+.luan-sec { border-top: none; padding: 0; margin: 0 0 12px; }
+.luan-sec > summary { list-style: none; font-size: 17px; padding: 11px 16px; background: #fbf5ea; border: 1px solid var(--line); border-radius: 12px; display: flex; align-items: center; gap: 10px; }
+.luan-sec > summary::-webkit-details-marker { display: none; }
+.luan-sec > summary::before { content: '▸'; color: var(--gold); font-size: 14px; transition: transform .15s; }
+.luan-sec[open] > summary::before { transform: rotate(90deg); }
+.luan-sec[open] > summary { border-radius: 12px 12px 0 0; background: #fff1d6; }
+.luan-sec > .luan-body { border: 1px solid var(--line); border-top: none; border-radius: 0 0 12px 12px; padding: 16px 20px 6px; }
+.luan-body { font-size: 15.5px; line-height: 1.75; }
+.luan-body p { margin: 0 0 14px; max-width: 80ch; }
+.luan-body .sub { display: block; margin: -6px 0 18px 4px; padding: 8px 12px; border-left: 3px solid var(--line); background: #fdfaf4; border-radius: 0 8px 8px 0; color: #4d3f33; font-size: 14.5px; }
+.bullets { margin: 0 0 14px; padding-left: 22px; }
+.bullets li { margin: 0 0 10px; padding-left: 4px; max-width: 80ch; }
+.bullets li::marker { color: var(--gold); }
+.two { gap: 14px; margin: 14px 0; }
+.box { padding: 12px 16px; }
+.box li { margin: 6px 0; }
+.tip { padding: 10px 14px; margin: 12px 0; }
+.van-cards { display: grid; gap: 12px; margin: 4px 0 14px; }
+.van-card { border: 1px solid var(--line); border-left: 4px solid var(--kim); border-radius: 10px; padding: 12px 16px 4px; background: #fffdf9; }
+.van-card:has(.lv.tot) { border-left-color: var(--moc); }
+.van-card:has(.lv.xau) { border-left-color: var(--hoa); }
+.van-card.cur { background: #fff6e0; box-shadow: 0 0 0 1px var(--gold); }
+.van-head { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.van-card p { margin: 0 0 10px; font-size: 14.8px; }
+table.bang { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 4px 0 14px; }
+table.bang th { background: #fbf3e4; text-align: left; padding: 8px 10px; white-space: nowrap; }
+table.bang td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+table.bang tr:nth-child(even) td { background: #fdfaf4; }
+.lv { padding: 1px 9px; font-size: 12px; vertical-align: 1px; }
+abbr.tn { text-decoration: underline dotted rgba(185, 137, 58, .55); text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: help; position: relative; }
+abbr.tn:hover::after, abbr.tn:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 100%; margin-top: 6px; z-index: 20; width: max-content; max-width: 300px; background: #2b211a; color: #fff6e6; padding: 8px 11px; border-radius: 8px; font-size: 13px; line-height: 1.5; font-weight: normal; white-space: normal; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.gloss-card > summary { cursor: pointer; list-style: none; }
+.gloss-card > summary::-webkit-details-marker { display: none; }
+.gloss-card > summary h2 { display: inline-block; margin: 0; border: none; padding: 0; }
+.gloss-card[open] > summary h2 { margin-bottom: 14px; }
+.gloss { gap: 8px 16px; font-size: 14.5px; line-height: 1.6; }
+.rel li { margin: 7px 0; }
+.hop-list li { margin: 8px 0; }
+@media (max-width: 700px) {
+  body { font-size: 15px; }
+  .card { padding: 16px; }
+  .luan-sec > .luan-body { padding: 12px 14px 4px; }
+  .gloss { grid-template-columns: 1fr; }
+  abbr.tn:hover::after, abbr.tn:focus::after { max-width: 240px; }
+}
+@media print { .luan-sec > summary::before { display: none; } abbr.tn { text-decoration: none; } }

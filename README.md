@@ -17,6 +17,8 @@ Mở tệp `index.html` bằng trình duyệt (Edge/Chrome/Firefox). Không cầ
 - Cung vị Tứ Trụ: luận lục thân & giai đoạn đời theo từng trụ (Năm 1–16, Tháng 17–32, Ngày 33–48, Giờ 49+ – quy ước theo tuvi.vn), xét thập thần, ngũ thần, trường sinh, Không Vong, xung hợp.
 - Hợp hôn (tab ♥): so với lá số thứ hai (nhập tay hoặc chọn từ lá số đã lưu) – Nhật can & Thê/Phu tinh, cung phu thê, ngũ thần bổ trợ, tuổi & nạp âm, đại vận hiện tại, 6 năm tới. Ngưỡng Thuận ≥ 2 / Nghịch ≤ −2,75 hiệu chỉnh trên 1.500 cặp ngẫu nhiên.
 - Nhãn giới tính Càn tạo (nam) / Khôn tạo (nữ).
+- Luận Bát Tự bổ sung (`luan-them.js`): Tóm tắt nhanh; Ngũ hành chi tiết (thừa/thiếu theo vai trò ngũ thần); Tương tác giữa các trụ (hợp hóa có/không hóa, tam hợp/hội, xung/hình/hại theo lĩnh vực đời sống); Đại vận chi tiết từng 10 năm (can 5 năm đầu, chi 5 năm sau, trạng thái trường sinh, tác động lên lá số gốc); Lưu niên 10 năm tới (Thái Tuế, Đào Hoa, Dịch Mã, Thê/Phu tinh); Định hướng hành động.
+- Văn bản luận được viết lại bằng tiếng Việt phổ thông (giữ giọng khách quan, thẳng thắn); không còn chữ Hán trong phần hiển thị. Thuật ngữ khó có gạch chân chấm – rê chuột/chạm để xem giải thích (`thuat-ngu.js`), kèm bảng "Giải thích thuật ngữ".
 - Hợp – Xung – Hình – Hại – Phá; Đại Vận (khởi vận chính xác đến phút), Lưu Niên và tác động với nguyên cục.
 - Lưu lá số trong trình duyệt (localStorage), xuất/nhập JSON, in lá số.
 - **Luận giải lá số** (tự động, theo nguyên lý Tử Bình): tổng quan & cách cục (Tử Bình Chân Thuyên), điều hậu (Cùng Thông Bảo Giám),

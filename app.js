@@ -232,6 +232,7 @@
     html += '<div class="card"><h2>Thập Thần trong lá số</h2><dl class="gloss">';
     Object.keys(THAP_THAN_Y).forEach(function (k) { if (present[k]) html += '<dt>' + k + '</dt><dd>' + THAP_THAN_Y[k] + '</dd>'; });
     html += '</dl></div>';
+    if (window.ThuatNgu) html += '<details class="card gloss-card"><summary><h2>Giải thích thuật ngữ</h2></summary>' + ThuatNgu.bang() + '</details>';
 
     // Đại vận
     var dv = r.daiVan, sa = dv.startAge;
@@ -253,6 +254,7 @@
 
     el.innerHTML = html;
     el.hidden = false;
+    if (window.ThuatNgu) ThuatNgu.apDung(el);
     bindHopHon();
     el.querySelectorAll('.tab').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -292,13 +294,40 @@
     pick(nowK >= 0 ? nowK : 0);
   }
 
+  // Tách đoạn dài thành các đoạn ngắn tại ranh giới câu (không cắt giữa thẻ HTML).
+  var VOID_TAG = /^(br|img|hr|input|wbr)$/i;
+  function doSau(s) {
+    var d = 0, re = /<(\/?)(\w+)[^>]*?(\/?)>/g, m;
+    while ((m = re.exec(s))) { if (VOID_TAG.test(m[2]) || m[3]) continue; d += m[1] ? -1 : 1; }
+    return d;
+  }
+  function doan(p) {
+    if (!p) return '';
+    var plain = p.replace(/<[^>]+>/g, '');
+    if (plain.length < 320) return '<p>' + p + '</p>';
+    var parts = p.split(/(?<=[.!?])\s+(?=[A-ZÀ-ỸĐ<"(])/u), out = [], cur = '';
+    parts.forEach(function (s) {
+      cur = cur ? cur + ' ' + s : s;
+      if (cur.replace(/<[^>]+>/g, '').length >= 180 && doSau(cur) === 0) { out.push(cur); cur = ''; }
+    });
+    if (cur) { if (out.length && cur.replace(/<[^>]+>/g, '').length < 60 && doSau(out[out.length - 1] + cur) === 0) out[out.length - 1] += ' ' + cur; else out.push(cur); }
+    return out.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+  }
+
   function renderLuan(L) {
     var h = '<div class="card luan"><h2>Luận giải lá số</h2>';
-    h += '<p class="muted sm">Luận giải tự động theo nguyên lý Tử Bình (cách cục, vượng suy, điều hậu, thập thần). Chỉ mang tính tham khảo, không thay thế tư vấn chuyên môn.</p>';
+    h += '<p class="muted sm">Luận giải tự động theo nguyên lý Tử Bình (cách cục, vượng suy, điều hậu, thập thần). Chỉ mang tính tham khảo, không thay thế tư vấn chuyên môn. Từ có gạch chân chấm: rê chuột hoặc chạm để xem giải thích.</p>';
     h += '<nav class="toc">' + L.sections.map(function (s) { return '<a href="#luan-' + s.id + '">' + esc(s.title) + '</a>'; }).join('') + '</nav>';
     L.sections.forEach(function (s, i) {
       h += '<details class="luan-sec" id="luan-' + s.id + '"' + (i < 3 || /^nam/.test(s.id) ? ' open' : '') + '><summary>' + esc(s.title) + '</summary><div class="luan-body">';
-      (s.paras || []).forEach(function (p) { h += '<p>' + p + '</p>'; });
+      (s.paras || []).forEach(function (p) { h += doan(p); });
+      if (s.bullets) h += '<ul class="bullets">' + s.bullets.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      if (s.cards) h += '<div class="van-cards">' + s.cards.map(function (c) {
+        return '<div class="van-card' + (c.hienTai ? ' cur' : '') + '"><div class="van-head"><b>' + c.tieuDe + '</b> <span class="lv ' + c.lv + '">' + c.nhan + '</span>' + (c.hienTai ? ' <span class="chip">hiện tại</span>' : '') + '</div>' +
+          c.paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>';
+      }).join('') + '</div>';
+      if (s.bang) h += '<div class="table-wrap"><table class="bang"><thead><tr>' + s.bang.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        s.bang.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       if (s.manh || s.luuY) {
         h += '<div class="two">';
         if (s.manh) h += '<div class="box good"><h4>Điểm mạnh</h4><ul>' + s.manh.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
@@ -443,7 +472,7 @@
     h += '<nav class="toc">' + L.sections.map(function (s) { return '<a href="#' + s.id + '">' + esc(s.title) + '</a>'; }).join('') + '</nav>';
     L.sections.forEach(function (s, i) {
       h += '<details class="luan-sec" id="' + s.id + '"' + (i < 3 || s.id === 'tv-tonghop' ? ' open' : '') + '><summary>' + esc(s.title) + '</summary><div class="luan-body">';
-      s.paras.forEach(function (p) { if (p) h += '<p>' + p + '</p>'; });
+      s.paras.forEach(function (p) { if (p) h += doan(p); });
       if (s.vanList) h += '<ul class="van-list">' + s.vanList.map(function (v) { return '<li' + (v.current ? ' class="cur"' : '') + '>' + v.html + '</li>'; }).join('') + '</ul>';
       h += '</div></details>';
     });
