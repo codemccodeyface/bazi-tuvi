@@ -69,7 +69,7 @@
       nam: year, tuoi: age, chiNam: CHI[yz], sao: sao, saoLoai: sy[male ? 'nam' : 'nu'], saoY: sy.y, vanHan: vh, vanHanY: vh ? HAN_Y[vh] : null,
       tamTai: tt, tamTaiNam: tamTaiNam(yzSinh).map(function (z) { return CHI[z]; }), thaiTue: tue, kimLau: kl,
       hoangOc: hoi == null ? null : HOANG_OC[hoi], hoangOcXau: hoi != null && HO_XAU.indexOf(hoi) >= 0,
-      muc: diem >= 3 ? 'xau' : diem >= 1.5 ? 'binh' : 'tot', diem: diem
+      muc: diem >= 3 ? 'xau' : diem >= 1 ? 'binh' : 'tot', diem: diem
     };
   }
 
