@@ -177,7 +177,7 @@
     html += '<li><b>Tiết khí:</b> sau ' + t.tietHienTai.name + ' (' + fmtDT(t.tietHienTai.at) + '), trước ' + t.tietKe.name + ' (' + fmtDT(t.tietKe.at) + ')</li>';
     html += '<li><b>Thai nguyên:</b> ' + r.thaiNguyen + (r.menhCung ? ' · <b>Mệnh cung:</b> ' + r.menhCung : '') + '</li>';
     html += '</ul></div><div class="res-actions"><button id="btnSave" class="primary">Lưu lá số</button><button id="btnPrint">In</button></div></div></div>';
-    html += '<div class="tabs" role="tablist"><button class="tab active" data-tab="tabBazi" role="tab">☯ Bát Tự</button><button class="tab" data-tab="tabTuvi" role="tab">✦ Tử Vi</button><button class="tab" data-tab="tabHop" role="tab">♥ Hợp hôn</button></div>';
+    html += '<div class="tabs" role="tablist"><button class="tab active" data-tab="tabBazi" role="tab">☯ Bát Tự</button><button class="tab" data-tab="tabTuvi" role="tab">✦ Tử Vi</button><button class="tab" data-tab="tabHop" role="tab">♥ Hợp hôn</button><button class="tab" data-tab="tabTsh" role="tab">🔢 Thần số học</button></div>';
     html += '<div id="tabBazi" class="tabpane">';
 
     // Tứ trụ
@@ -251,11 +251,13 @@
     html += '</div><div id="lnBox"></div><p class="muted sm">Tuổi tính theo tuổi mụ (âm). Lưu niên đổi năm tại Lập Xuân.</p></div>';
     html += '</div><div id="tabTuvi" class="tabpane" hidden>' + renderTuVi(r) + '</div>';
     html += '<div id="tabHop" class="tabpane" hidden>' + hopFormHtml(r) + '</div>';
+    if (window.ThanSoHoc) html += '<div id="tabTsh" class="tabpane" hidden>' + ThanSoHoc.render(r.input, data.name) + '</div>';
 
     el.innerHTML = html;
     el.hidden = false;
     if (window.ThuatNgu) ThuatNgu.apDung(el);
     bindHopHon();
+    bindTsh(r.input);
     el.querySelectorAll('.tab').forEach(function (b) {
       b.addEventListener('click', function () {
         el.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('active', x === b); });
@@ -359,6 +361,15 @@
       h += '</div></details>';
     });
     return h + '</div>';
+  }
+
+  // ---------- Thần số học ----------
+  function bindTsh(inp) {
+    var btn = $('#tshTinh');
+    if (!btn) return;
+    var go = function () { var ten = $('#tshTen').value.trim(); $('#tabTsh').innerHTML = ThanSoHoc.render(inp, ten); bindTsh(inp); };
+    btn.addEventListener('click', go);
+    $('#tshTen').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   }
 
   // ---------- Hợp hôn ----------
